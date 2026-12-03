@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리니지 클래식 아덴서버 거래 격차 및 엠육법사TV 광고(안) 효과 검토 보고</title>
+<style>
+  :root{--ink:#172033;--muted:#667085;--line:#E4E7EC;--soft:#F8FAFC;--brand:#1F4E79;--brand2:#2F75B5;--accent:#EAF2F8;--bad:#B42318;--white:#fff}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#EEF2F6;color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif;line-height:1.62}
+  body{padding:28px}
+  .page{max-width:1180px;margin:0 auto;background:var(--white);box-shadow:0 10px 30px rgba(16,24,40,.08);border:1px solid #E8EDF3}
+  .header{padding:42px 46px 34px;border-top:8px solid var(--brand);border-bottom:1px solid #D7E0EA;background:linear-gradient(135deg,#F7FAFD 0%,#FFFFFF 58%,#EEF4F9 100%)}
+  h1{font-size:29px;line-height:1.3;margin:0 0 12px;font-weight:800;letter-spacing:-.045em;color:#153A5B}
+  .subtitle{font-size:14px;color:#5E6B78;margin:0;font-weight:600}
+  .content{padding:30px 42px 46px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 30px}
+  .kpi{border:1px solid #CFD9E5;border-radius:10px;padding:18px 18px 16px;background:linear-gradient(180deg,#FFFFFF 0%,#F6F9FC 100%)}
+  .kpi .label{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}
+  .kpi .value{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--brand)}
+  .kpi .value.bad{color:var(--bad)}
+  .kpi .note{font-size:12px;color:var(--muted);margin-top:4px}
+  section{margin-top:26px;border:1px solid #D9E2EC;border-radius:10px;background:#fff;overflow:hidden}
+  h2{font-size:18px;margin:0;padding:13px 18px;background:#1F4E79;color:#fff;letter-spacing:-.025em;font-weight:800}
+  h3{font-size:15px;margin:18px 18px 8px;color:var(--brand);font-weight:800}
+  section > p, section > .lead, section > .notice, section > .expect{margin-left:18px;margin-right:18px}
+  section > table{width:calc(100% - 36px);margin-left:18px;margin-right:18px}
+  section > :first-child + *{margin-top:18px}
+  section > :last-child{margin-bottom:18px}
+  p{margin:7px 0;font-size:14px}
+  ul{margin:8px 0 0 20px;padding:0} li{font-size:14px;margin:5px 0}
+  .lead{padding:16px 18px;background:var(--soft);border-left:4px solid var(--brand);border-radius:6px;font-size:14px}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:9px 12px;vertical-align:top}
+  th{background:#F2F5F9;font-weight:800;text-align:left}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .highlight{background:var(--accent);font-weight:800}
+  .sumtbl td.glabel{font-weight:800;vertical-align:middle;text-align:center;background:#F8FAFC;color:#344054}
+  .sumtbl tr.g-sum + tr.g-avg td, .sumtbl tr.g-avg + tr.g-etc td{border-top:2px solid #C9D3DF}
+  .daytbl th{text-align:center;vertical-align:middle}
+  .daytbl th.h-im{background:#2F75B5;color:#fff}  .daytbl th.h-im2{background:#DCEAF7;color:#1F4E79}
+  .daytbl th.h-bt{background:#667085;color:#fff}  .daytbl th.h-bt2{background:#E9ECF1;color:#344054}
+  .daytbl th.h-gap{background:#B42318;color:#fff} .daytbl th.h-gap2{background:#FBE9E7;color:#912018}
+  .daytbl th.h-ad{background:#F2F5F9;color:#172033;text-align:center}
+  .daytbl td.c-day{text-align:center;font-weight:700;color:#344054}
+  .daytbl td.c-im{background:#F4F9FE;color:#1F4E79}
+  .daytbl td.c-bt{background:#F8F9FB;color:#344054}
+  .daytbl td.c-gap{background:#FEF6F5;color:#B42318;font-weight:700}
+  .daytbl td.c-ad{font-weight:700}
+  .daytbl td.c-im + td.c-im, .daytbl th.h-im2 + th.h-im2{border-right:2px solid #C9D3DF}
+  .daytbl td.c-bt + td.c-bt, .daytbl th.h-bt2 + th.h-bt2{border-right:2px solid #C9D3DF}
+  .daytbl td.c-gap + td.c-gap, .daytbl th.h-gap2 + th.h-gap2{border-right:2px solid #C9D3DF}
+  .daytbl tr.row-sum td{font-weight:800;border-top:2px solid #98A2B3}
+  .daytbl tr.row-sum td.c-day{background:#EEF2F6}
+  .daytbl tr.row-avg td{font-weight:800}
+  .daytbl tr.row-avg td.c-day{background:#EEF2F6}
+  .bad{color:var(--bad);font-weight:800}
+  .expect{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+  .panel{border:1px solid var(--line);border-radius:10px;padding:20px;background:linear-gradient(180deg,#fff,#fbfdff)}
+  .panel .label{font-size:12px;color:var(--muted);font-weight:700}
+  .panel .big{font-size:28px;font-weight:900;color:var(--brand);letter-spacing:-.04em}
+  .panel .formula{font-size:13px;color:var(--muted);margin-top:3px}
+  .notice{margin-top:14px;padding:14px 16px;border-radius:8px;background:#FFF8EB;border:1px solid #F1D7A8;color:#69440A;font-size:13px}
+  .small{font-size:12.5px;color:var(--muted)}
+  .decision{margin-top:30px;border:2px solid #1F4E79;border-radius:10px;background:#F7FBFF;overflow:hidden}
+  .decision h2{background:#153A5B}
+  .footer{padding:18px 42px;border-top:1px solid var(--line);font-size:11px;color:#98A2B3;background:#FBFCFE}
+  @media(max-width:820px){body{padding:0}.page{border:0}.header,.content,.footer{padding-left:20px;padding-right:20px}.kpis,.expect{grid-template-columns:1fr}}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;border:0;max-width:none}section,.panel,table{break-inside:avoid}}
+</style></head>
+<body>
+<div class="page">
+  <header class="header">
+    <h1>리니지 클래식 아덴서버 거래 격차 및<br>엠육법사TV 광고(안) 효과 검토 보고</h1>
+    <p class="subtitle">리니지 클래식 아덴서버 / 아덴서버 오픈 9.16(수) 20:00 기준 / 집계 기간 9.16 ~ 9.30 (15일)</p>
+  </header>
+
+  <main class="content">
+    <div class="kpis">
+      <div class="kpi"><div class="label">거래 금액 격차 (15일 합계)</div><div class="value bad">7.03억원</div><div class="note">바로템 11.00억원 − 아이템매니아 3.96억원</div></div>
+      <div class="kpi"><div class="label">거래 건수 격차 (15일 합계)</div><div class="value bad">1,478건</div><div class="note">바로템 3,717건 − 아이템매니아 2,239건</div></div>
+      <div class="kpi"><div class="label">광고(안) 필요 일 거래 금액</div><div class="value">약 667만원</div><div class="note">최소 거래 금액 6억원 ÷ 90일</div></div>
+      <div class="kpi"><div class="label">광고(안) 반영 후 일평균 잔여 격차</div><div class="value bad">약 4,023만원</div><div class="note">일평균 격차 약 4,690만원 − 광고(안) 약 667만원</div></div>
+    </div>
+
+    <section>
+      <h2>1. 아이템매니아·바로템 아덴서버 거래 현황</h2>
+      <table class="sumtbl">
+        <thead><tr><th style="width:12%">구분</th><th>항목</th><th class="num">아이템매니아</th><th class="num">바로템</th><th class="num">격차 (바로템 − 아이템매니아)</th><th class="num">바로템 대비 비율</th></tr></thead>
+        <tbody>
+          <tr class="g-sum"><td rowspan="2" class="glabel">15일 합계</td><td>거래 건수</td><td class="num">2,239건</td><td class="num">3,717건</td><td class="num bad">1,478건</td><td class="num">60.2%</td></tr>
+          <tr class="g-sum"><td>거래 금액</td><td class="num">3.96억원</td><td class="num">11.00억원</td><td class="num bad">7.03억원</td><td class="num">36.0%</td></tr>
+          <tr class="g-avg"><td rowspan="2" class="glabel">일평균</td><td>거래 건수</td><td class="num">149건</td><td class="num">248건</td><td class="num bad">99건</td><td class="num">60.2%</td></tr>
+          <tr class="g-avg"><td>거래 금액</td><td class="num">2,641만원</td><td class="num">7,331만원</td><td class="num bad">4,690만원</td><td class="num">36.0%</td></tr>
+          <tr class="g-etc"><td rowspan="2" class="glabel">기타</td><td>건당 평균 거래 금액</td><td class="num">17.7만원</td><td class="num">29.6만원</td><td class="num">11.9만원</td><td class="num">59.8%</td></tr>
+          <tr class="g-etc"><td>점유율 (양사 거래 금액 합계 기준)</td><td class="num">26.5%</td><td class="num">73.5%</td><td class="num">47.0%p</td><td class="num">-</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:6px">※ 일평균 = 15일 합계 ÷ 15 / 거래 건수·금액은 아이템·계정·게임머니·기타 거래 합계<br>※ 바로템 대비 비율 = 아이템매니아 ÷ 바로템 (바로템을 100으로 볼 때 아이템매니아 수준)</p>
+      <div class="lead" style="margin-top:14px">
+        아이템매니아의 아덴서버 거래 건수는 바로템의 <strong>60.2%</strong>, 거래 금액은 <strong>36.0%</strong> 수준임.
+        건당 평균 거래 금액이 바로템의 59.8% 수준으로, 거래 금액 격차가 거래 건수 격차보다 크게 나타남.
+      </div>
+
+      <h3>일자별 거래 금액 비교</h3>
+      <div style="margin:8px 18px 0"><svg viewBox="0 0 1060 340" width="100%" role="img" aria-label="일자별 거래 금액 비교" style="font-family:inherit"><line x1="64" x2="1044" y1="296.0" y2="296.0" stroke="#E4E7EC"/><text x="56" y="300.0" text-anchor="end" font-size="11" fill="#667085">0</text><line x1="64" x2="1044" y1="247.2" y2="247.2" stroke="#E4E7EC"/><text x="56" y="251.2" text-anchor="end" font-size="11" fill="#667085">2,000</text><line x1="64" x2="1044" y1="198.4" y2="198.4" stroke="#E4E7EC"/><text x="56" y="202.4" text-anchor="end" font-size="11" fill="#667085">4,000</text><line x1="64" x2="1044" y1="149.6" y2="149.6" stroke="#E4E7EC"/><text x="56" y="153.6" text-anchor="end" font-size="11" fill="#667085">6,000</text><line x1="64" x2="1044" y1="100.8" y2="100.8" stroke="#E4E7EC"/><text x="56" y="104.8" text-anchor="end" font-size="11" fill="#667085">8,000</text><line x1="64" x2="1044" y1="52.0" y2="52.0" stroke="#E4E7EC"/><text x="56" y="56.0" text-anchor="end" font-size="11" fill="#667085">10,000</text><rect x="74.8" y="290.1" width="20.9" height="5.9" fill="#2F75B5" rx="2"><title>9/16 아이템매니아 243만원</title></rect><rect x="97.7" y="254.0" width="20.9" height="42.0" fill="#98A2B3" rx="2"><title>9/16 바로템 1,723만원</title></rect><text x="108.1" y="247.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">1,480만</text><text x="96.7" y="314" text-anchor="middle" font-size="11" fill="#475467">9/16</text><rect x="140.1" y="214.4" width="20.9" height="81.6" fill="#2F75B5" rx="2"><title>9/17 아이템매니아 3,345만원</title></rect><rect x="163.0" y="63.7" width="20.9" height="232.3" fill="#98A2B3" rx="2"><title>9/17 바로템 9,519만원</title></rect><text x="173.5" y="56.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">6,174만</text><text x="162.0" y="314" text-anchor="middle" font-size="11" fill="#475467">9/17</text><rect x="205.4" y="191.3" width="20.9" height="104.7" fill="#2F75B5" rx="2"><title>9/18 아이템매니아 4,292만원</title></rect><rect x="228.3" y="58.5" width="20.9" height="237.5" fill="#98A2B3" rx="2"><title>9/18 바로템 9,732만원</title></rect><text x="238.8" y="51.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">5,440만</text><text x="227.3" y="314" text-anchor="middle" font-size="11" fill="#475467">9/18</text><rect x="270.8" y="232.0" width="20.9" height="64.0" fill="#2F75B5" rx="2"><title>9/19 아이템매니아 2,624만원</title></rect><rect x="293.7" y="128.3" width="20.9" height="167.7" fill="#98A2B3" rx="2"><title>9/19 바로템 6,871만원</title></rect><text x="304.1" y="121.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">4,247만</text><text x="292.7" y="314" text-anchor="middle" font-size="11" fill="#475467">9/19</text><rect x="336.1" y="205.8" width="20.9" height="90.2" fill="#2F75B5" rx="2"><title>9/20 아이템매니아 3,697만원</title></rect><rect x="359.0" y="111.0" width="20.9" height="185.0" fill="#98A2B3" rx="2"><title>9/20 바로템 7,580만원</title></rect><text x="369.5" y="104.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">3,883만</text><text x="358.0" y="314" text-anchor="middle" font-size="11" fill="#475467">9/20</text><rect x="401.4" y="232.5" width="20.9" height="63.5" fill="#2F75B5" rx="2"><title>9/21 아이템매니아 2,603만원</title></rect><rect x="424.3" y="80.1" width="20.9" height="215.9" fill="#98A2B3" rx="2"><title>9/21 바로템 8,849만원</title></rect><text x="434.8" y="73.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">6,246만</text><text x="423.3" y="314" text-anchor="middle" font-size="11" fill="#475467">9/21</text><rect x="466.8" y="235.5" width="20.9" height="60.5" fill="#2F75B5" rx="2"><title>9/22 아이템매니아 2,479만원</title></rect><rect x="489.7" y="105.5" width="20.9" height="190.5" fill="#98A2B3" rx="2"><title>9/22 바로템 7,808만원</title></rect><text x="500.1" y="98.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">5,329만</text><text x="488.7" y="314" text-anchor="middle" font-size="11" fill="#475467">9/22</text><rect x="532.1" y="237.3" width="20.9" height="58.7" fill="#2F75B5" rx="2"><title>9/23 아이템매니아 2,407만원</title></rect><rect x="555.0" y="106.7" width="20.9" height="189.3" fill="#98A2B3" rx="2"><title>9/23 바로템 7,757만원</title></rect><text x="565.5" y="99.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">5,350만</text><text x="554.0" y="314" text-anchor="middle" font-size="11" fill="#475467">9/23</text><rect x="597.4" y="227.5" width="20.9" height="68.5" fill="#2F75B5" rx="2"><title>9/24 아이템매니아 2,808만원</title></rect><rect x="620.3" y="119.2" width="20.9" height="176.8" fill="#98A2B3" rx="2"><title>9/24 바로템 7,245만원</title></rect><text x="630.8" y="112.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">4,437만</text><text x="619.3" y="314" text-anchor="middle" font-size="11" fill="#475467">9/24</text><rect x="662.8" y="235.2" width="20.9" height="60.8" fill="#2F75B5" rx="2"><title>9/25 아이템매니아 2,491만원</title></rect><rect x="685.7" y="143.1" width="20.9" height="152.9" fill="#98A2B3" rx="2"><title>9/25 바로템 6,265만원</title></rect><text x="696.1" y="136.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">3,774만</text><text x="684.7" y="314" text-anchor="middle" font-size="11" fill="#475467">9/25</text><rect x="728.1" y="228.8" width="20.9" height="67.2" fill="#2F75B5" rx="2"><title>9/26 아이템매니아 2,752만원</title></rect><rect x="751.0" y="126.7" width="20.9" height="169.3" fill="#98A2B3" rx="2"><title>9/26 바로템 6,940만원</title></rect><text x="761.5" y="119.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">4,188만</text><text x="750.0" y="314" text-anchor="middle" font-size="11" fill="#475467">9/26</text><rect x="793.4" y="248.2" width="20.9" height="47.8" fill="#2F75B5" rx="2"><title>9/27 아이템매니아 1,957만원</title></rect><rect x="816.3" y="129.9" width="20.9" height="166.1" fill="#98A2B3" rx="2"><title>9/27 바로템 6,808만원</title></rect><text x="826.8" y="122.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">4,851만</text><text x="815.3" y="314" text-anchor="middle" font-size="11" fill="#475467">9/27</text><rect x="858.8" y="247.8" width="20.9" height="48.2" fill="#2F75B5" rx="2"><title>9/28 아이템매니아 1,976만원</title></rect><rect x="881.7" y="107.3" width="20.9" height="188.7" fill="#98A2B3" rx="2"><title>9/28 바로템 7,734만원</title></rect><text x="892.1" y="100.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">5,757만</text><text x="880.7" y="314" text-anchor="middle" font-size="11" fill="#475467">9/28</text><rect x="924.1" y="244.6" width="20.9" height="51.4" fill="#2F75B5" rx="2"><title>9/29 아이템매니아 2,107만원</title></rect><rect x="947.0" y="112.6" width="20.9" height="183.4" fill="#98A2B3" rx="2"><title>9/29 바로템 7,516만원</title></rect><text x="957.5" y="105.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">5,409만</text><text x="946.0" y="314" text-anchor="middle" font-size="11" fill="#475467">9/29</text><rect x="989.4" y="202.3" width="20.9" height="93.7" fill="#2F75B5" rx="2"><title>9/30 아이템매니아 3,839만원</title></rect><rect x="1012.3" y="110.0" width="20.9" height="186.0" fill="#98A2B3" rx="2"><title>9/30 바로템 7,622만원</title></rect><text x="1022.8" y="103.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B42318">3,783만</text><text x="1011.3" y="314" text-anchor="middle" font-size="11" fill="#475467">9/30</text><rect x="64" y="10" width="12" height="12" fill="#2F75B5" rx="2"/><text x="82" y="20" font-size="12" fill="#344054">아이템매니아</text><rect x="174" y="10" width="12" height="12" fill="#98A2B3" rx="2"/><text x="192" y="20" font-size="12" fill="#344054">바로템</text><text x="264" y="20" font-size="12" font-weight="700" fill="#B42318">적색 수치 : 일 거래 금액 격차 (바로템 − 아이템매니아)</text><text x="1044" y="20" text-anchor="end" font-size="11" fill="#667085">단위 : 만원</text></svg></div>
+      <p class="small" style="margin:6px 18px 0">※ 9/16은 오픈 당일(20:00 오픈)로 거래 시간이 약 4시간임 / 9/17 ~ 9/30 일 거래 금액 격차는 최소 3,774만원(9/25) ~ 최대 6,246만원(9/21)이며, 광고(안) 반영 시 격차가 가장 작은 날 기준으로도 3,108만원의 잔여 격차가 발생함</p>
+
+      <h3>일자별 현황</h3>
+      <table class="daytbl">
+        <thead>
+          <tr><th rowspan="2" class="c-day">일자</th><th colspan="2" class="h-im">아이템매니아</th><th colspan="2" class="h-bt">바로템</th><th colspan="2" class="h-gap">격차 (바로템 − 아이템매니아)</th><th rowspan="2" class="num h-ad">광고(안) 반영 후<br>잔여 격차 (금액)</th></tr>
+          <tr><th class="num h-im2">건수</th><th class="num h-im2">금액</th><th class="num h-bt2">건수</th><th class="num h-bt2">금액</th><th class="num h-gap2">건수</th><th class="num h-gap2">금액</th></tr>
+        </thead>
+        <tbody><tr class=''><td class='c-day'>9/16(수)</td><td class='num c-im'>78</td><td class='num c-im'>243만</td><td class='num c-bt'>176</td><td class='num c-bt'>1,723만</td><td class='num c-gap'>98</td><td class='num c-gap'>1,480만</td><td class='num c-ad'>814만</td></tr><tr class=''><td class='c-day'>9/17(목)</td><td class='num c-im'>315</td><td class='num c-im'>3,345만</td><td class='num c-bt'>503</td><td class='num c-bt'>9,519만</td><td class='num c-gap'>188</td><td class='num c-gap'>6,174만</td><td class='num c-ad'>5,508만</td></tr><tr class=''><td class='c-day'>9/18(금)</td><td class='num c-im'>225</td><td class='num c-im'>4,292만</td><td class='num c-bt'>344</td><td class='num c-bt'>9,732만</td><td class='num c-gap'>119</td><td class='num c-gap'>5,440만</td><td class='num c-ad'>4,773만</td></tr><tr class=''><td class='c-day'>9/19(토)</td><td class='num c-im'>182</td><td class='num c-im'>2,624만</td><td class='num c-bt'>288</td><td class='num c-bt'>6,871만</td><td class='num c-gap'>106</td><td class='num c-gap'>4,247만</td><td class='num c-ad'>3,580만</td></tr><tr class=''><td class='c-day'>9/20(일)</td><td class='num c-im'>174</td><td class='num c-im'>3,697만</td><td class='num c-bt'>269</td><td class='num c-bt'>7,580만</td><td class='num c-gap'>95</td><td class='num c-gap'>3,883만</td><td class='num c-ad'>3,217만</td></tr><tr class=''><td class='c-day'>9/21(월)</td><td class='num c-im'>134</td><td class='num c-im'>2,603만</td><td class='num c-bt'>267</td><td class='num c-bt'>8,849만</td><td class='num c-gap'>133</td><td class='num c-gap'>6,246만</td><td class='num c-ad'>5,579만</td></tr><tr class=''><td class='c-day'>9/22(화)</td><td class='num c-im'>150</td><td class='num c-im'>2,479만</td><td class='num c-bt'>258</td><td class='num c-bt'>7,808만</td><td class='num c-gap'>108</td><td class='num c-gap'>5,329만</td><td class='num c-ad'>4,663만</td></tr><tr class=''><td class='c-day'>9/23(수)</td><td class='num c-im'>132</td><td class='num c-im'>2,407만</td><td class='num c-bt'>223</td><td class='num c-bt'>7,757만</td><td class='num c-gap'>91</td><td class='num c-gap'>5,350만</td><td class='num c-ad'>4,683만</td></tr><tr class=''><td class='c-day'>9/24(목)</td><td class='num c-im'>138</td><td class='num c-im'>2,808만</td><td class='num c-bt'>246</td><td class='num c-bt'>7,245만</td><td class='num c-gap'>108</td><td class='num c-gap'>4,437만</td><td class='num c-ad'>3,770만</td></tr><tr class=''><td class='c-day'>9/25(금)</td><td class='num c-im'>121</td><td class='num c-im'>2,491만</td><td class='num c-bt'>192</td><td class='num c-bt'>6,265만</td><td class='num c-gap'>71</td><td class='num c-gap'>3,774만</td><td class='num c-ad'>3,108만</td></tr><tr class=''><td class='c-day'>9/26(토)</td><td class='num c-im'>124</td><td class='num c-im'>2,752만</td><td class='num c-bt'>203</td><td class='num c-bt'>6,940만</td><td class='num c-gap'>79</td><td class='num c-gap'>4,188만</td><td class='num c-ad'>3,521만</td></tr><tr class=''><td class='c-day'>9/27(일)</td><td class='num c-im'>112</td><td class='num c-im'>1,957만</td><td class='num c-bt'>173</td><td class='num c-bt'>6,808만</td><td class='num c-gap'>61</td><td class='num c-gap'>4,851만</td><td class='num c-ad'>4,184만</td></tr><tr class=''><td class='c-day'>9/28(월)</td><td class='num c-im'>105</td><td class='num c-im'>1,976만</td><td class='num c-bt'>175</td><td class='num c-bt'>7,734만</td><td class='num c-gap'>70</td><td class='num c-gap'>5,757만</td><td class='num c-ad'>5,091만</td></tr><tr class=''><td class='c-day'>9/29(화)</td><td class='num c-im'>97</td><td class='num c-im'>2,107만</td><td class='num c-bt'>215</td><td class='num c-bt'>7,516만</td><td class='num c-gap'>118</td><td class='num c-gap'>5,409만</td><td class='num c-ad'>4,743만</td></tr><tr class=''><td class='c-day'>9/30(수)</td><td class='num c-im'>152</td><td class='num c-im'>3,839만</td><td class='num c-bt'>185</td><td class='num c-bt'>7,622만</td><td class='num c-gap'>33</td><td class='num c-gap'>3,783만</td><td class='num c-ad'>3,116만</td></tr><tr class='row-sum'><td class='c-day'>15일 합계</td><td class='num c-im'>2,239</td><td class='num c-im'>39,620만</td><td class='num c-bt'>3,717</td><td class='num c-bt'>109,969만</td><td class='num c-gap'>1,478</td><td class='num c-gap'>70,349만</td><td class='num c-ad'>-</td></tr><tr class='row-avg'><td class='c-day'>일평균</td><td class='num c-im'>149</td><td class='num c-im'>2,641만</td><td class='num c-bt'>248</td><td class='num c-bt'>7,331만</td><td class='num c-gap'>99</td><td class='num c-gap'>4,690만</td><td class='num c-ad'>4,023만</td></tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>2. 엠육법사TV 광고(안) 필요 거래량</h2>
+      <table>
+        <tbody>
+          <tr><th style="width:18%">광고 대상</th><td>엠육법사TV</td></tr>
+          <tr><th>광고 구조</th><td>광고비 <strong>3,000만원 선지급</strong> 후, 엠육법사TV가 아이템매니아에서 발생시킨 거래의 <strong>거래 수수료로 회수</strong></td></tr>
+          <tr><th>광고 기간</th><td>3개월 (90일 기준)</td></tr>
+          <tr><th>수수료 기준</th><td>거래 금액의 5%, <strong>건당 최대 53,000원</strong> (건당 거래 금액 106만원 이상 시 53,000원 적용)</td></tr>
+        </tbody>
+      </table>
+      <div class="expect">
+        <div class="panel">
+          <div class="label">필요 거래 건수</div>
+          <div class="big">최소 567건</div>
+          <div class="formula">3,000만원 ÷ 건당 최대 수수료 53,000원 = 566.04건 → 567건</div>
+          <p>일평균 <strong>약 6.3건</strong> (567건 ÷ 90일)</p>
+        </div>
+        <div class="panel">
+          <div class="label">필요 거래 금액</div>
+          <div class="big">최소 6억원</div>
+          <div class="formula">3,000만원 ÷ 수수료율 5%</div>
+          <p>일평균 <strong>약 667만원</strong> (6억원 ÷ 90일)</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px">※ 최소 567건은 전 거래가 건당 106만원 이상(수수료 53,000원)인 경우 기준이며, 건당 거래 금액이 106만원 미만이면 필요 거래 건수가 증가함.</p>
+    </section>
+
+    <section>
+      <h2>3. 광고(안) 시행 시 효과</h2>
+      <h3>자사 아덴서버 거래 증가</h3>
+      <table>
+        <thead><tr><th>구분</th><th class="num">현재 일평균</th><th class="num">광고(안) 일평균 추가</th><th class="num">시행 시 일평균</th><th class="num">증가율</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>거래 금액</td><td class="num">2,641만원</td><td class="num">약 667만원</td><td class="num">약 3,308만원</td><td class="num">약 25.2%</td></tr>
+          <tr><td>거래 건수</td><td class="num">149건</td><td class="num">약 6.3건</td><td class="num">약 156건</td><td class="num">약 4.2%</td></tr>
+        </tbody>
+      </table>
+
+      <h3>바로템과의 격차 해소 여부</h3>
+      <table>
+        <thead><tr><th>구분</th><th class="num">바로템과 일평균 격차</th><th class="num">광고(안) 일평균 거래량</th><th class="num">광고(안) 반영 후 잔여 격차</th><th>검토 결과</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>거래 금액</td><td class="num">4,690만원</td><td class="num">약 667만원</td><td class="num bad">약 4,023만원</td><td class="bad">해소 어려움</td></tr>
+          <tr><td>거래 건수</td><td class="num">99건</td><td class="num">약 6.3건</td><td class="num bad">약 92건</td><td class="bad">해소 어려움</td></tr>
+        </tbody>
+      </table>
+      <div class="lead" style="margin-top:14px">
+        광고(안) 시행 시 아덴서버 자사 일평균 거래 금액은 <strong>약 25.2% 증가</strong>하나, 바로템과의 일평균 거래 금액 격차는 약 4,690만원에서 <strong>약 4,023만원으로 축소되는 수준</strong>임.
+      </div>
+      <p class="small" style="margin-top:10px">※ 광고(안) 거래는 필요 거래량(일평균 약 667만원, 약 6.3건)이 발생한다는 가정하에 계산함<br>※ 양사 아덴서버 거래량은 현 수준(9.16 ~ 9.30 일평균) 유지, 광고(안) 거래는 아이템매니아 아덴서버 신규 거래로 계산함</p>
+    </section>
+
+    <section class="decision">
+      <h2>4. 결론</h2>
+      <ul style="margin:18px 18px 18px 38px">
+        <li>아덴서버 오픈 후 15일간 아덴서버 거래 금액은 아이템매니아 3.96억원, 바로템 11.00억원으로 <strong>7.03억원의 격차</strong>가 발생함 (바로템 대비 36.0%). 거래 건수 격차는 1,478건임 (바로템 대비 60.2%).</li>
+        <li>엠육법사TV 광고(안)은 광고비 3,000만원을 거래 수수료로 회수하기 위해 3개월간 <strong>최소 567건, 최소 6억원</strong>의 거래가 필요하며, 일평균 약 6.3건, 약 667만원 수준임.</li>
+        <li>광고(안) 시행 시 아덴서버 자사 일평균 거래 금액은 약 25.2% 증가하나, 바로템과의 일평균 거래 금액 격차가 약 4,023만원 잔존하여 <strong>엠육법사TV 광고(안) 단독으로는 바로템과의 격차 해소가 어려움.</strong></li>
+      </ul>
+    </section>
+  </main>
+  <div class="footer">본 문서는 리니지 클래식 아덴서버 거래 현황 및 엠육법사TV 광고(안) 효과 검토를 위한 내부 보고 자료입니다.</div>
+</div>
+</body></html>
